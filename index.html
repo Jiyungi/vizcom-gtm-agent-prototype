@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vizcom GTM Agent Prototype</title>
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Synthetic prototype</p>
+          <h1>Vizcom GTM Agent</h1>
+          <p class="one-line">
+            Finds companies where several employees already use Vizcom, checks whether they look like past upgrades, and tells sales who to contact and why.
+          </p>
+        </div>
+        <div class="run-summary" aria-label="Run summary">
+          <div>
+            <span class="summary-label">Accounts scanned</span>
+            <strong id="summaryAccounts">0</strong>
+          </div>
+          <div>
+            <span class="summary-label">Sales-ready</span>
+            <strong id="summaryReady">0</strong>
+          </div>
+          <div>
+            <span class="summary-label">Potential pipeline</span>
+            <strong id="summaryPipeline">$0</strong>
+            <span class="summary-note">Mock sum of estimated annual deal values</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="workflow-band" aria-label="Agent workflow">
+        <div class="workflow-step">
+          <span class="step-index" data-step="1" aria-label="Step 1"></span>
+          <div>
+            <strong>Past upgrades</strong>
+            <span>Learn the pattern</span>
+          </div>
+        </div>
+        <div class="connector"></div>
+        <div class="workflow-step">
+          <span class="step-index" data-step="2" aria-label="Step 2"></span>
+          <div>
+            <strong>Current users</strong>
+            <span>Group by company</span>
+          </div>
+        </div>
+        <div class="connector"></div>
+        <div class="workflow-step">
+          <span class="step-index" data-step="3" aria-label="Step 3"></span>
+          <div>
+            <strong>Usage signals</strong>
+            <span>Check seriousness</span>
+          </div>
+        </div>
+        <div class="connector"></div>
+        <div class="workflow-step">
+          <span class="step-index" data-step="4" aria-label="Step 4"></span>
+          <div>
+            <strong>Sales action</strong>
+            <span>Brief and route</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Dashboard controls">
+        <label class="search-box">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Company, vertical, signal" />
+        </label>
+        <div class="filter-tabs" role="tablist" aria-label="Account filter">
+          <button class="filter-button is-active" type="button" data-filter="all">All</button>
+          <button class="filter-button" type="button" data-filter="sales-ready">Sales-ready</button>
+          <button class="filter-button" type="button" data-filter="nurture">Nurture</button>
+          <button class="filter-button" type="button" data-filter="expansion">Expansion</button>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <aside class="account-panel" aria-label="Ranked accounts">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Agent output</p>
+              <h2>Priority accounts</h2>
+            </div>
+            <span id="visibleCount" class="count-pill">0</span>
+          </div>
+          <div id="accountList" class="account-list"></div>
+        </aside>
+
+        <section class="detail-panel" aria-live="polite">
+          <div class="detail-head">
+            <div>
+              <p class="eyebrow" id="accountVertical">Vertical</p>
+              <h2 id="accountName">Account</h2>
+              <p id="accountStage" class="stage-line">Stage</p>
+            </div>
+            <div class="score-block">
+              <span>Expansion score</span>
+              <strong id="accountScore">0</strong>
+            </div>
+          </div>
+
+          <div class="metric-grid" id="metricGrid"></div>
+
+          <section class="explain-panel" aria-label="Similarity explanation">
+            <div class="panel-header compact stacked">
+              <div>
+                <h3>Why this looks similar to past upgrades</h3>
+                <p id="similarityIntro"></p>
+              </div>
+            </div>
+            <div id="similarityBreakdown" class="breakdown-list"></div>
+            <div class="past-case-wrap">
+              <h3>Past cases the agent would compare against</h3>
+              <div id="pastCases" class="past-case-list"></div>
+            </div>
+          </section>
+
+          <div class="section-row">
+            <section class="content-panel">
+              <div class="panel-header compact">
+                <h3>Why flagged</h3>
+              </div>
+              <ul id="reasonList" class="reason-list"></ul>
+            </section>
+
+            <section class="content-panel">
+              <div class="panel-header compact">
+                <h3>Recommended action</h3>
+              </div>
+              <p id="recommendedAction" class="action-copy"></p>
+              <div id="actionTags" class="tag-row"></div>
+            </section>
+          </div>
+
+          <section class="content-panel timeline-panel">
+            <div class="panel-header compact">
+              <h3>How the agent operates</h3>
+            </div>
+            <div id="timeline" class="timeline"></div>
+          </section>
+
+          <section class="definitions-panel" aria-label="Signal definitions">
+            <div class="panel-header compact stacked">
+              <div>
+                <h3>Signal definitions</h3>
+                <p>Plain-English meaning of the terms used in this prototype.</p>
+              </div>
+            </div>
+            <div class="definition-grid">
+              <div>
+                <strong>Buying intent</strong>
+                <span>Someone showed commercial interest, such as visiting Enterprise pricing, reading security/privacy pages, or asking about billing, SSO, or team controls.</span>
+              </div>
+              <div>
+                <strong>Internal champion</strong>
+                <span>A current user inside the company who understands the workflow pain and may help sales reach the real buyer. They are not necessarily the budget owner.</span>
+              </div>
+              <div>
+                <strong>Potential pipeline</strong>
+                <span>In this mockup, this is the sum of rough annual deal values assigned to the synthetic accounts. In a real version, it would come from expected seats, price, company size, and win probability.</span>
+              </div>
+              <div>
+                <strong>Files exported</strong>
+                <span>Design outputs were downloaded or sent into another workflow. In this prototype, Fusion exports count as a stronger signal because they suggest serious product-design work.</span>
+              </div>
+              <div>
+                <strong>Shared workspace</strong>
+                <span>Multiple people are collaborating around the same project area, which is stronger than one designer using the tool alone.</span>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <aside class="brief-panel" aria-label="Account brief">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Sales-ready brief</p>
+              <h2>Next move</h2>
+            </div>
+          </div>
+
+          <section class="brief-section">
+            <h3>Likely internal champion</h3>
+            <p class="helper-copy">The person already using Vizcom who could explain the pain and introduce the buyer.</p>
+            <p id="champion"></p>
+          </section>
+
+          <section class="brief-section">
+            <h3>Likely buyers</h3>
+            <div id="buyers" class="buyer-list"></div>
+          </section>
+
+          <section class="brief-section">
+            <h3>Suggested message angle</h3>
+            <p id="messageAngle"></p>
+          </section>
+
+          <section class="brief-section">
+            <h3>CRM update</h3>
+            <div id="crmUpdate" class="crm-box"></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js?v=4"></script>
+  </body>
+</html>
